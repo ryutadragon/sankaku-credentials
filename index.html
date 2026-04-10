@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サンキャク株式会社 | Company Credentials 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Helvetica Neue", "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #0a0a0a;
+    color: #f5f5f5;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* Hero */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 40px;
+    background: radial-gradient(ellipse at top right, #1a1a2e 0%, #0a0a0a 60%);
+    border-bottom: 1px solid #222;
+  }
+  .hero .tag {
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    color: #888;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero .subtitle {
+    font-size: 22px;
+    color: #b8b8b8;
+    max-width: 700px;
+    margin-bottom: 60px;
+    line-height: 1.5;
+  }
+  .hero .meta {
+    display: flex;
+    gap: 60px;
+    font-size: 14px;
+    color: #888;
+  }
+  .hero .meta strong { color: #fff; display: block; font-size: 18px; margin-bottom: 4px; }
+
+  /* Section */
+  section { padding: 100px 0; border-bottom: 1px solid #1a1a1a; }
+  .section-label {
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #888;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    letter-spacing: -0.02em;
+  }
+  .section-lead {
+    font-size: 18px;
+    color: #b8b8b8;
+    max-width: 800px;
+    margin-bottom: 60px;
+    line-height: 1.7;
+  }
+
+  /* Mission */
+  .mission-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+  .mission-card {
+    padding: 40px 32px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+  }
+  .mission-card .num {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 16px;
+    letter-spacing: 0.2em;
+  }
+  .mission-card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #fff;
+  }
+  .mission-card p {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Clients */
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 2px;
+    background: #1a1a1a;
+    border: 1px solid #1a1a1a;
+  }
+  .client-cell {
+    background: #0a0a0a;
+    padding: 36px 20px;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #d8d8d8;
+    letter-spacing: 0.02em;
+    transition: all 0.3s;
+  }
+  .client-cell:hover { background: #141414; color: #fff; }
+
+  /* Work showcase */
+  .work-item {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: center;
+    margin-bottom: 120px;
+  }
+  .work-item:last-child { margin-bottom: 0; }
+  .work-item.reverse { grid-template-columns: 1.3fr 1fr; }
+  .work-item.reverse .work-text { order: 2; }
+  .work-item.reverse .work-visual { order: 1; }
+
+  .work-visual {
+    position: relative;
+  }
+  .work-visual img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    display: block;
+  }
+  .work-visual .thumbs {
+    display: grid;
+    gap: 12px;
+  }
+  .work-visual .thumbs.two { grid-template-columns: 1fr 1fr; }
+  .work-visual .thumbs.three {
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-visual .thumbs.three img:first-child {
+    grid-column: 1 / 3;
+  }
+  .work-visual .thumbs.six {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .work-visual .thumbs.six img:first-child {
+    grid-column: 1 / 3;
+  }
+
+  /* Wide gallery (full-width section) */
+  .gallery-section {
+    padding: 100px 0;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 60px;
+  }
+  .gallery-grid img {
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    display: block;
+  }
+  .gallery-grid .featured {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+  }
+
+  .work-text .client-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #888;
+    padding: 6px 14px;
+    border: 1px solid #333;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .work-text h3 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .work-text .subtitle {
+    font-size: 16px;
+    color: #888;
+    margin-bottom: 24px;
+  }
+  .work-text .description {
+    color: #b8b8b8;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  .work-text .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding-top: 28px;
+    border-top: 1px solid #222;
+  }
+  .work-text .stat-item .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .work-text .stat-item .label {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Award section */
+  .award-section {
+    background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1e 100%);
+    padding: 120px 40px;
+    border-bottom: 1px solid #222;
+  }
+  .award-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .award-wrap .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: #d4af37;
+    padding: 8px 20px;
+    border: 1px solid #d4af37;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    text-transform: uppercase;
+  }
+  .award-wrap h2 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .award-wrap .award-title {
+    font-size: 22px;
+    color: #d4af37;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .award-wrap .program {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 20px 0 16px;
+  }
+  .award-wrap .description {
+    color: #b8b8b8;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 24px auto 0;
+  }
+  .award-quote {
+    margin-top: 40px;
+    padding: 32px 40px;
+    background: rgba(255, 255, 255, 0.03);
+    border-left: 3px solid #d4af37;
+    text-align: left;
+    font-size: 16px;
+    color: #d8d8d8;
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  /* Strengths */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background: #1a1a1a;
+    border: 1px solid #1a1a1a;
+    margin-top: 40px;
+  }
+  .strength-card {
+    background: #0a0a0a;
+    padding: 48px 40px;
+  }
+  .strength-card .icon {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: #d4af37;
+    margin-bottom: 16px;
+  }
+  .strength-card h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .strength-card p {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Contact */
+  .contact {
+    padding: 120px 40px;
+    text-align: center;
+    background: #0a0a0a;
+  }
+  .contact h2 {
+    font-size: 56px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+  }
+  .contact p { color: #888; font-size: 18px; margin-bottom: 40px; }
+  .contact-info {
+    display: inline-block;
+    padding: 32px 48px;
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 8px;
+    text-align: left;
+  }
+  .contact-info .row {
+    display: flex;
+    gap: 24px;
+    padding: 12px 0;
+    font-size: 15px;
+  }
+  .contact-info .row .label {
+    color: #666;
+    width: 100px;
+    letter-spacing: 0.05em;
+  }
+  .contact-info .row .value { color: #fff; }
+
+  footer {
+    padding: 40px;
+    text-align: center;
+    color: #444;
+    font-size: 12px;
+    border-top: 1px solid #1a1a1a;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 48px; }
+    .hero .subtitle { font-size: 18px; }
+    .section-title { font-size: 36px; }
+    .mission-grid { grid-template-columns: 1fr; }
+    .work-item, .work-item.reverse { grid-template-columns: 1fr; gap: 30px; }
+    .strengths-grid { grid-template-columns: 1fr; }
+    .award-wrap h2 { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="container">
+    <div class="tag">Company Credentials 2026</div>
+    <h1>世界を、<br>愉快に。</h1>
+    <p class="subtitle">サンキャク株式会社は、映像・ブランディング・SNS・AIを横断する<br>ストーリーテリングの専門集団です。</p>
+    <div class="meta">
+      <div>
+        <strong>2018</strong>
+        <span>Founded</span>
+      </div>
+      <div>
+        <strong>50+</strong>
+        <span>Clients</span>
+      </div>
+      <div>
+        <strong>Tokyo</strong>
+        <span>Based</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section>
+  <div class="container">
+    <div class="section-label">What we do</div>
+    <h2 class="section-title">一気通貫で、<br>ブランドを動かす。</h2>
+    <p class="section-lead">企画・戦略の上流設計から、撮影・編集・配信・分析まで。<br>単発の制作ではなく「チャンネルを育てる」視点で、クライアントの事業成長に貢献します。</p>
+    <div class="mission-grid">
+      <div class="mission-card">
+        <div class="num">01 / STRATEGY</div>
+        <h3>戦略設計</h3>
+        <p>ターゲット分析、コンセプト開発、KPI設計、コンテンツ戦略の立案。撮影前の"設計"にこそ、最大の価値を置いています。</p>
+      </div>
+      <div class="mission-card">
+        <div class="num">02 / PRODUCTION</div>
+        <h3>映像制作</h3>
+        <p>ブランドムービー、採用動画、YouTubeシリーズ、ドキュメンタリー。クオリティと継続性を両立する体制を整えています。</p>
+      </div>
+      <div class="mission-card">
+        <div class="num">03 / OPERATION</div>
+        <h3>運用・分析</h3>
+        <p>SNS運用、YouTubeチャンネル運営、データ分析、改善サイクル。継続的にPDCAを回し、成果を最大化します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section>
+  <div class="container">
+    <div class="section-label">Clients</div>
+    <h2 class="section-title">信頼いただいている企業</h2>
+    <div class="clients-grid">
+      <div class="client-cell">DeNA</div>
+      <div class="client-cell">JAL</div>
+      <div class="client-cell">LayerX</div>
+      <div class="client-cell">PIVOT</div>
+      <div class="client-cell">Goodpatch</div>
+      <div class="client-cell">AlphaDrive</div>
+      <div class="client-cell">IFA Leading</div>
+      <div class="client-cell">相模鉄道</div>
+      <div class="client-cell">伊勢丹新宿</div>
+      <div class="client-cell">Sangetsu</div>
+      <div class="client-cell">日鉄鉱業</div>
+      <div class="client-cell">阪神タイガース</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK 1: JAL -->
+<section>
+  <div class="container">
+    <div class="section-label">Featured Work — 01</div>
+    <h2 class="section-title">Selected Projects</h2>
+
+    <div class="work-item">
+      <div class="work-text">
+        <span class="client-tag">JAL / Japan Airlines</span>
+        <h3>空港スタッフの<br>リアルに迫る。</h3>
+        <p class="subtitle">JAL公式YouTubeチャンネル 密着ドキュメンタリー</p>
+        <p class="description">飛行機が飛び立つまでの"裏側"と、グランドハンドリングスタッフの本音を引き出す密着ドキュメンタリー。ブランド訴求だけでなく、働く人の誇りとリアルを引き出す構成で、現場のファンと採用ターゲット双方に届けるコンテンツ設計を担いました。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">2本</div>
+            <div class="label">密着シリーズ公開</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">2026</div>
+            <div class="label">最新公開</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-visual">
+        <div class="thumbs two">
+          <img src="https://img.youtube.com/vi/2mGi0rQEgMc/maxresdefault.jpg" alt="JAL 着陸から離陸まで密着">
+          <img src="https://img.youtube.com/vi/NHDYJNi1hrQ/maxresdefault.jpg" alt="JAL グラハン本音トーク">
+        </div>
+      </div>
+    </div>
+
+    <!-- JAL Gallery (full width) -->
+    <div style="margin: -60px 0 120px;">
+      <div class="section-label" style="margin-bottom: 24px;">Behind the scenes — JAL</div>
+      <div class="gallery-grid">
+        <img class="featured" src="images/jal/jal_01.png" alt="JAL 空港密着 01">
+        <img src="images/jal/jal_02.png" alt="JAL 空港密着 02">
+        <img src="images/jal/jal_03.png" alt="JAL 空港密着 03">
+        <img src="images/jal/jal_05.png" alt="JAL 空港密着 04">
+        <img src="images/jal/jal_06.png" alt="JAL 空港密着 05">
+        <img src="images/jal/jal_04.png" alt="JAL 空港密着 06">
+      </div>
+    </div>
+
+    <!-- WORK 2: DeNA -->
+    <div class="work-item reverse">
+      <div class="work-visual">
+        <div class="thumbs three">
+          <img src="https://img.youtube.com/vi/LNd2Cif-55M/maxresdefault.jpg" alt="DeNA 南場 AI企業への変革">
+          <img src="https://img.youtube.com/vi/pSnVMhfpqqE/maxresdefault.jpg" alt="DeNA 南場×藤田 ガチ対談">
+          <img src="https://img.youtube.com/vi/iBNbgcr0BvI/maxresdefault.jpg" alt="DeNA 南場×藤田 QA企画">
+        </div>
+      </div>
+      <div class="work-text">
+        <span class="client-tag">DeNA / 事業家のDNA</span>
+        <h3>経営者の本音を、<br>引き出す。</h3>
+        <p class="subtitle">事業家のDNA 〜事業家を目指すあなたへ〜</p>
+        <p class="description">南場智子氏を中心に、事業家のリアルな思考プロセスを掘り下げる採用ブランディングチャンネル。CyberAgent藤田晋氏とのガチ対談、AI時代の組織論など、経営トップの肉声を通して学生・若手に「DeNAで働く意味」を伝える設計を担いました。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">8x</div>
+            <div class="label">再生時間・登録者数 成長倍率</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">南場智子</div>
+            <div class="label">出演</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK 3: LayerX -->
+    <div class="work-item">
+      <div class="work-text">
+        <span class="client-tag">LayerX</span>
+        <h3>本音で語る、<br>セールスの現場。</h3>
+        <p class="subtitle">営業女子の本音対談シリーズ</p>
+        <p class="description">LayerXのセールス職女性社員が、辞めたいと思った瞬間・転職のベストタイミング・結婚出産後のキャリアまで本音で語る対談動画。採用広告的な綺麗事ではなく、候補者が本当に知りたい"リアル"を引き出す構成で、BtoB SaaSの採用ブランディングに新しい角度を提供しています。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">対談型</div>
+            <div class="label">フォーマット</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">2026.03</div>
+            <div class="label">公開</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-visual">
+        <img src="https://img.youtube.com/vi/AABei8mvg6E/maxresdefault.jpg" alt="LayerX 営業女子の本音">
+      </div>
+    </div>
+
+    <!-- WORK 4: PIVOT -->
+    <div class="work-item reverse">
+      <div class="work-visual">
+        <div class="thumbs three">
+          <img src="https://img.youtube.com/vi/E3MPe9sLa40/maxresdefault.jpg" alt="PIVOT コンテンツ">
+          <img src="https://img.youtube.com/vi/EBVa0XHHXv0/maxresdefault.jpg" alt="PIVOT 習慣化">
+          <img src="https://img.youtube.com/vi/VF0CtMZQaiw/maxresdefault.jpg" alt="PIVOT REBOOT JAPAN">
+        </div>
+      </div>
+      <div class="work-text">
+        <span class="client-tag">PIVOT</span>
+        <h3>ビジネスメディアを、<br>動かす。</h3>
+        <p class="subtitle">PIVOT公式YouTubeチャンネル</p>
+        <p class="description">日本最大級のビジネスメディア「PIVOT」の企画・制作に参画。経営・投資・キャリアをテーマにしたトップティアの番組制作を通じて、登録者数300万人超のメガチャンネルを支える制作パートナーとして貢献しています。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">300万+</div>
+            <div class="label">チャンネル登録者</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">継続</div>
+            <div class="label">制作パートナー</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK 5: Goodpatch -->
+    <div class="work-item">
+      <div class="work-text">
+        <span class="client-tag">Goodpatch / よはく</span>
+        <h3>デザイナーの、<br>思考を映す。</h3>
+        <p class="subtitle">グッドパッチの「よはく」</p>
+        <p class="description">デザインファームGoodpatchの採用・カルチャー発信チャンネル「よはく」の立ち上げと運営を担当。メンバー一人ひとりの価値観を11の質問で掘り下げるシリーズを通して、「Goodpatchで働くとはどういうことか」を静謐に、深く伝えるブランディングを実現しています。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">2024</div>
+            <div class="label">チャンネル立ち上げ</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">ゼロイチ</div>
+            <div class="label">企画・運用</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-visual">
+        <img src="https://img.youtube.com/vi/cOfnn9zr1cs/maxresdefault.jpg" alt="Goodpatch よはく">
+      </div>
+    </div>
+
+    <!-- WORK: IFA Leading -->
+    <div class="work-item">
+      <div class="work-text">
+        <span class="client-tag">IFA Leading</span>
+        <h3>公開8日で、<br>10万回突破。</h3>
+        <p class="subtitle">IFA Leading 公式YouTubeチャンネル</p>
+        <p class="description">資産運用会社IFA Leadingの公式YouTubeチャンネルの企画・シリーズ構成・撮影・編集・デザインをトータルサポート。智剣・OskarグループCEO大川智宏氏を招いた「米国株と日本株の行方」は、公開からわずか8日で10万回再生を突破。金融コンテンツでここまでのスピードで伸びるのは異例の成果です。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">100,000+</div>
+            <div class="label">再生回数（8日間）</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">ゼロイチ</div>
+            <div class="label">チャンネル立ち上げ</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-visual">
+        <div class="thumbs two">
+          <img src="https://img.youtube.com/vi/otv9MzELP-0/maxresdefault.jpg" alt="IFA Leading 大川智宏が語る米国株と日本株の行方">
+          <img src="https://img.youtube.com/vi/pc-yZLxNu5M/maxresdefault.jpg" alt="IFA Leading ブランドムービー">
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK: AlphaDrive -->
+    <div class="work-item reverse">
+      <div class="work-visual">
+        <img src="https://img.youtube.com/vi/ogQmIHVwu8g/maxresdefault.jpg" alt="AlphaDrive 生成AIで新規事業アイデア">
+      </div>
+      <div class="work-text">
+        <span class="client-tag">AlphaDrive / 新規事業・人</span>
+        <h3>AI時代の、<br>新規事業を語る。</h3>
+        <p class="subtitle">アルファドライブ公式YouTubeチャンネル「新規事業・人」</p>
+        <p class="description">新規事業開発支援のアルファドライブの公式YouTubeチャンネル「新規事業・人」の立ち上げ・制作を担当。「生成AIで新規事業アイデアはどこまで作れるのか？」をテーマに、ChatGPTを実演しながらアイデア出しから検証プランまで構築する実演型コンテンツなど、AI時代の事業開発を可視化しています。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">2025.04</div>
+            <div class="label">チャンネル立ち上げ</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">AI実演型</div>
+            <div class="label">フォーマット設計</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK 6: 相鉄 -->
+    <div class="work-item reverse">
+      <div class="work-visual" style="background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%); border-radius: 4px; padding: 80px 40px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="font-size: 14px; letter-spacing: 0.3em; color: rgba(255,255,255,0.7); margin-bottom: 20px;">SOTETSU × INSTAGRAM</div>
+        <div style="font-size: 56px; font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 20px;">13,000系<br>デビュー動画</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px;">
+          <div>
+            <div style="font-size: 36px; font-weight: 700; color: #fff;">19,394</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.1em;">いいね</div>
+          </div>
+          <div>
+            <div style="font-size: 36px; font-weight: 700; color: #fff;">191,508</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 0.1em;">リーチ</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-text">
+        <span class="client-tag">相模鉄道 / Sotetsu</span>
+        <h3>鉄道会社のSNSを、<br>エンタメに。</h3>
+        <p class="subtitle">相鉄公式Instagram @sagami_railway 運用</p>
+        <p class="description">新型車両13000系のデビュー動画で、アカウント史上最大のエンゲージメントを記録。リーチは前月比+1,147%、フォロワー純増は前月比+889%と、堅い印象になりがちな鉄道会社の公式SNSを、ファンと会話するエンタメコンテンツへと変革しました。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">+1,147%</div>
+            <div class="label">リーチ前月比</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">+889%</div>
+            <div class="label">フォロワー純増前月比</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORK: 伊勢丹新宿 -->
+    <div class="work-item">
+      <div class="work-text">
+        <span class="client-tag">ISETAN Shinjuku</span>
+        <h3>新宿の街に、<br>映像を放つ。</h3>
+        <p class="subtitle">伊勢丹新宿本店 店内デジタルサイネージ用アニメーション</p>
+        <p class="description">伊勢丹新宿本店の店内デジタルサイネージ向けに、店舗ブランディングを目的としたアニメーション映像を制作。ラグジュアリーブランドが集まる新宿の旗艦店にふさわしい、世界観と品質を両立したモーションコンテンツを納品しました。</p>
+        <div class="stats">
+          <div class="stat-item">
+            <div class="num">館内放映</div>
+            <div class="label">伊勢丹新宿</div>
+          </div>
+          <div class="stat-item">
+            <div class="num">アニメーション</div>
+            <div class="label">制作領域</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-visual" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d1b00 100%); border-radius: 4px; padding: 80px 40px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
+        <div style="font-size: 14px; letter-spacing: 0.3em; color: rgba(255,255,255,0.5); margin-bottom: 20px;">ISETAN SHINJUKU</div>
+        <div style="font-family: 'Times New Roman', serif; font-size: 72px; font-weight: 300; color: #d4af37; line-height: 1; margin-bottom: 16px; letter-spacing: -0.02em;">ISETAN</div>
+        <div style="font-size: 13px; letter-spacing: 0.2em; color: rgba(255,255,255,0.6);">IN-STORE DIGITAL SIGNAGE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARD -->
+<div class="award-section">
+  <div class="award-wrap">
+    <div class="badge">Award 2026</div>
+    <h2>企画で、勝つ。</h2>
+    <div class="program">第7回 JAPAN PODCAST AWARDS</div>
+    <div class="award-title">企画賞（メディア・コンテンツ企業部門）受賞</div>
+    <p class="description">阪神タイガース・近本光司選手のオフィシャルポッドキャスト「近本光司の『チカブレンド』」が、第7回JAPAN PODCAST AWARDSの企画賞を受賞。サンキャクは企画・プロデュースを担当しました。</p>
+    <div class="award-quote">
+      「競技の裏側を明かす従来のスタイルではなく、一人の人間としての思考プロセスを丁寧に提示するスタンスが評価された」<br>
+      <span style="color: #888; font-style: normal; font-size: 13px; display: block; margin-top: 12px;">— 第7回 JAPAN PODCAST AWARDS 選考コメントより</span>
+    </div>
+  </div>
+</div>
+
+<!-- STRENGTHS -->
+<section>
+  <div class="container">
+    <div class="section-label">Why us</div>
+    <h2 class="section-title">サンキャクの強み</h2>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <div class="icon">01</div>
+        <h3>戦略から設計できる</h3>
+        <p>単なる"制作会社"ではなく、チャンネルコンセプト・ターゲット設計・コンテンツ戦略の上流から伴走。DeNA「事業家のDNA」で再生時間・登録者数を8倍に成長させた実績があります。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">02</div>
+        <h3>人を引き出す力</h3>
+        <p>南場智子氏、近本光司選手、LayerXの若手セールスなど、立場を問わず相手の本音を引き出すインタビュー設計。ポッドキャストアワード企画賞はその証です。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">03</div>
+        <h3>継続運用のノウハウ</h3>
+        <p>YouTube・Instagram・Podcastを横断した継続運用の経験。単発ではなく"チャンネルを育てる"視点で、PDCAを回し成果を積み上げます。</p>
+      </div>
+      <div class="strength-card">
+        <div class="icon">04</div>
+        <h3>AI × クリエイティブ</h3>
+        <p>代表・竹内はChatGPT/Claude講師としても活動。AIツールを活用した企画開発・リサーチ・運用自動化で、従来比数倍の生産性を実現します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact">
+  <h2>Let's create,<br>something remarkable.</h2>
+  <p>お気軽にお問い合わせください。</p>
+  <div class="contact-info">
+    <div class="row">
+      <div class="label">COMPANY</div>
+      <div class="value">サンキャク株式会社 / Sankaku Inc.</div>
+    </div>
+    <div class="row">
+      <div class="label">CEO</div>
+      <div class="value">竹内 竜太 (Ryuta Takeuchi)</div>
+    </div>
+    <div class="row">
+      <div class="label">FOUNDED</div>
+      <div class="value">2018年6月13日</div>
+    </div>
+    <div class="row">
+      <div class="label">BUSINESS</div>
+      <div class="value">映像制作 / YouTubeプロデュース / SNS運用 / AI</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 SANKAKU INC. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>
